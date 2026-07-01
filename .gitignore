@@ -1,0 +1,28 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local/private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+id_ed25519
+id_rsa
+
+# SQLite and runtime data
+data/*.db
+data/*.db-*
+
+# App-generated files
+uploads/*
+!uploads/.gitkeep
+
+# Local cookie/session artifacts
+*.cookies
+*.cookie
+*.log
+
+# Node dependencies
+node_modules/

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Global Content Calendar · Sign in</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body class="auth-body">
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-brand"><span class="logo">X</span><div><div class="bn">Global Content Calendar</div><div class="bs">Content Calendar</div></div></div>
+
+    <!-- STEP: login -->
+    <div class="auth-step" id="stepLogin">
+      <h2>Sign in</h2>
+      <div class="auth-err" id="loginErr"></div>
+      <label>Username<input id="liUser" autocomplete="username"></label>
+      <label>Password<input id="liPass" type="password" autocomplete="current-password"></label>
+      <button class="btn-primary block" id="liBtn">Continue</button>
+    </div>
+
+    <!-- STEP: 2FA code (existing users) -->
+    <div class="auth-step" id="stepCode" hidden>
+      <h2>Two-factor code</h2>
+      <p class="auth-sub">Enter the 6-digit code from your authenticator app.</p>
+      <div class="auth-err" id="codeErr"></div>
+      <input id="liCode" inputmode="numeric" maxlength="6" class="code-input" placeholder="000000">
+      <button class="btn-primary block" id="codeBtn">Verify</button>
+      <button class="link-btn" id="codeBack">Back</button>
+    </div>
+
+    <!-- STEP: set new password (first login) -->
+    <div class="auth-step" id="stepPass" hidden>
+      <h2>Set your password</h2>
+      <p class="auth-sub">First time in. Choose a password (min 8 characters).</p>
+      <div class="auth-err" id="passErr"></div>
+      <label>New password<input id="npPass" type="password" autocomplete="new-password"></label>
+      <label>Confirm password<input id="npPass2" type="password" autocomplete="new-password"></label>
+      <button class="btn-primary block" id="npBtn">Save password</button>
+    </div>
+
+    <!-- STEP: enroll 2FA -->
+    <div class="auth-step" id="stepEnroll" hidden>
+      <h2>Enable two-factor</h2>
+      <p class="auth-sub">2FA is required. Scan this QR code with Google Authenticator, Authy, or any TOTP app, then enter the 6-digit code it shows.</p>
+      <div class="qr-box"><img id="qrImg" alt="2FA QR code"></div>
+      <p class="auth-sub small" id="manualKeyRow">Can't scan? Manual key: <code id="secretText"></code></p>
+      <div class="auth-err" id="enrollErr"></div>
+      <input id="enCode" inputmode="numeric" maxlength="6" class="code-input" placeholder="000000">
+      <button class="btn-primary block" id="enBtn">Verify &amp; finish</button>
+    </div>
+  </div>
+  <div class="auth-foot">Secure area · sessions last 90 days<br>Local DB login: dTung / Zxcv12345@@ · 2FA required via Authenticator app</div>
+</div>
+<script src="/config.js"></script>
+<script src="login.js"></script>
+</body>
+</html>

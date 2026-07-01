@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Global Content Calendar · Content Calendar</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<!-- MOBILE TOP BAR (hidden on desktop) -->
+<header class="mobile-bar">
+  <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+  <div class="mobile-brand"><span class="logo">X</span> Global Content Calendar</div>
+  <button class="mobile-new" data-route="new" aria-label="New post">+</button>
+</header>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="side-brand"><span class="logo">X</span><div><div class="bn">Global Content Calendar</div><div class="bs">Content Calendar</div></div></div>
+    <nav class="side-nav">
+      <a data-route="dashboard" class="nav-item"><span class="ic">◧</span> Dashboard</a>
+      <a data-route="list" class="nav-item"><span class="ic">≡</span> All posts</a>
+      <a data-route="calendar" class="nav-item"><span class="ic">▦</span> Calendar</a>
+      <a data-route="analytics" class="nav-item" id="navAnalytics" hidden><span class="ic">📊</span> Analytics</a>
+      <a data-route="users" class="nav-item" id="navUsers" hidden><span class="ic">⚙</span> Users</a>
+    </nav>
+    <div class="side-section">CATEGORIES</div>
+    <nav class="side-cats" id="sideCats"></nav>
+    <div class="side-foot">
+      <div class="user-chip" id="userChip"></div>
+      <div class="tz-switch" id="tzSwitch" title="Display timezone for list & calendar" aria-label="Display timezone switch"></div>
+      <button class="btn-primary block" data-route="new">+ New post</button>
+    </div>
+  </aside>
+
+  <!-- CATEGORY INFO MODAL -->
+  <div class="info-backdrop" id="infoModal">
+    <div class="info-card" id="infoCard"></div>
+  </div>
+
+  <!-- CONFIRM MODAL (elegant replacement for window.confirm) -->
+  <div class="confirm-backdrop" id="confirmModal">
+    <div class="confirm-card">
+      <div class="confirm-icon" id="confirmIcon">🗑</div>
+      <h3 class="confirm-title" id="confirmTitle">Delete post?</h3>
+      <p class="confirm-msg" id="confirmMsg"></p>
+      <div class="confirm-actions">
+        <button class="btn-ghost" id="confirmCancel">Cancel</button>
+        <button class="btn-danger" id="confirmOk">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="breadcrumb" id="breadcrumb"></div>
+    <div id="view"></div>
+  </main>
+</div>
+<script src="seed.production.js"></script>
+<script src="/config.js"></script>
+<script src="cat-info.config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
